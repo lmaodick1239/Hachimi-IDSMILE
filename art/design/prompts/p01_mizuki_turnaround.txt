@@ -1,0 +1,14 @@
+ATTACH REFERENCE FIRST: art/ref/Mizuki.png (and optionally art/ref/Mizuki_V2.png) — match Akiyama Mizuki's EXACT face, eyes, hair color, and hair silhouette from the attached official render.
+
+Generate a 16:9 landscape clean anime character turnaround reference sheet:
+Three full-body standing views of Akiyama Mizuki side-by-side at identical height and eye-level orthographic alignment: FRONT (left), THREE-QUARTER (center), and BACK (right).
+
+CHARACTER (strictly match art/ref/Mizuki.png):
+- Very pale sakura-blush pink hair (#F9DCE3, hard shadow #DFABB8) with light wispy bangs, two long wavy curling side locks framing her cheeks past her shoulders, and a HIGH, bouncy, wavy/curly side ponytail tied high on the upper-left side of her head (HER OWN LEFT — viewer's right in front view, viewer's left in back view) with a LARGE upright carmine-red two-loop ribbon bow (#B8385E).
+- Large expressive bright rose-pink eyes (#D84B78) with crisp dark winged upper lashes matching art/ref/Mizuki.png.
+- 164 cm slim teenage silhouette, fair warm-cream skin (#FAF0EA).
+- ATELIER OUTFIT: Off-white (#F4EFE6) ruffled-collar blouse under an unbuttoned dark carbon-charcoal (#1B1924) cropped bolero/cardigan, pleated dark charcoal skirt (#1B1924), dark thigh-high socks and Mary Jane shoes. At her collar, a carmine-berry (#B8385E) ribbon fastened with ONE small brass heart-clasp safety pin (#D6B46C) holding a tiny folded cream paper tag tucked flat behind the ribbon (tag completely blank, zero text).
+
+DRAWING STYLE: Crisp even carbon-ink (#1B1924) outlines, flat modern anime cel fills, ONE hard-edged cel shadow per form (#DFABB8 on hair, #E5CDD0 on skin, #6E778C on white cloth). No gradients, no airbrushing, no sparkles, no ground shadows, no text/labels.
+BACKGROUND: Perfectly flat uniform warm vellum cream (#F4EFE6) from edge to edge.
+MUST NOT HAVE: low limp ponytail, straight plain bob, brownish/muddy pink hair, generic NPC face, extra/missing fingers, text anywhere.

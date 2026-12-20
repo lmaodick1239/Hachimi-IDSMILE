@@ -1,0 +1,7 @@
+Attach art/design/board/guide_props_atelier.png as the exact orthographic geometry guide.
+Generate a 16:9 clean flat-cel prop reference sheet matching the layout and proportions of the guide:
+- Top-left: horizontal dressmaker shears (carbon-black #1B1924 asymmetric loop handles, matte pale-slate blades, one brass #D6B46C pivot screw).
+- Bottom-left: small brass heart-clasp safety pin (#D6B46C, shown both closed and sprung open at 25 degrees) beside a wooden spool wound with carmine basting thread (#B8385E) and a fine brass needle.
+- Right: standing vintage dressmaker mannequin torso with an exposed carbon-ink (#1B1924) wire crinoline hoop skirt cage over pale vellum (#F4EFE6).
+STYLE: crisp even #1B1924 ink outlines, flat cel fills, ONE hard-edged #6E778C shadow per form, zero gradients, zero 3D metallic glow, zero text.
+BACKGROUND: flat uniform warm vellum cream (#F4EFE6).

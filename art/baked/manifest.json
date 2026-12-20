@@ -1,0 +1,167 @@
+{
+  "crinoline_dressform": {
+    "file": "crinoline_dressform.png",
+    "width": 998,
+    "height": 1222,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      861,
+      167,
+      1859,
+      1389
+    ]
+  },
+  "mizuki_c_unmasked": {
+    "file": "mizuki_c_unmasked.png",
+    "width": 1084,
+    "height": 1507,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      858,
+      23,
+      1942,
+      1530
+    ]
+  },
+  "mizuki_pin_hesitate": {
+    "file": "mizuki_pin_hesitate.png",
+    "width": 1168,
+    "height": 1502,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      782,
+      28,
+      1950,
+      1530
+    ]
+  },
+  "mizuki_v1a_smile": {
+    "file": "mizuki_v1a_smile.png",
+    "width": 927,
+    "height": 1496,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      919,
+      34,
+      1846,
+      1530
+    ]
+  },
+  "k04_macro_fold_hands": {
+    "file": "k04_macro_fold_hands.png",
+    "width": 2720,
+    "height": 1369,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      0,
+      161,
+      2720,
+      1530
+    ]
+  },
+  "k07_editorial_profile": {
+    "file": "k07_editorial_profile.png",
+    "width": 1154,
+    "height": 1490,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      882,
+      40,
+      2036,
+      1530
+    ]
+  },
+  "k08_macro_smile_crop": {
+    "file": "k08_macro_smile_crop.png",
+    "width": 2137,
+    "height": 1530,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      404,
+      0,
+      2541,
+      1530
+    ]
+  },
+  "k10_foreshortened_hand": {
+    "file": "k10_foreshortened_hand.png",
+    "width": 1863,
+    "height": 1483,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      480,
+      47,
+      2343,
+      1530
+    ]
+  },
+  "k11_env_wide_mizuki": {
+    "file": "k11_env_wide_mizuki.png",
+    "width": 391,
+    "height": 1402,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      1164,
+      65,
+      1555,
+      1467
+    ]
+  },
+  "p0_title_wordmark": {
+    "file": "p0_title_wordmark.png",
+    "width": 1649,
+    "height": 951,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      542,
+      292,
+      2191,
+      1243
+    ]
+  },
+  "p1_k12_identity_portrait": {
+    "file": "p1_k12_identity_portrait.png",
+    "width": 1117,
+    "height": 1519,
+    "src_size": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      846,
+      11,
+      1963,
+      1530
+    ]
+  }
+}

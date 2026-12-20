@@ -1,0 +1,8 @@
+Attach ref_mizuki_turnaround.png FIRST and art/design/board/guide_hands_atelier.png SECOND.
+Generate a 16:9 four-panel close-up hand reference sheet of the same teenage girl (Mizuki) matching her dark-charcoal cardigan cuffs and cream ruffled blouse sleeves:
+- Top-left: right hand threading/holding a fine brass sewing needle (#D6B46C) with a single carmine thread (#B8385E).
+- Top-right: right hand holding carbon-black and brass dressmaker shears (#1B1924 / #D6B46C) ready to snip.
+- Bottom-left: thumb and forefinger pinching/unfastening a small brass heart-clasp safety pin (#D6B46C).
+- Bottom-right: open slender hand gently pressing down the corner of a cream pattern sheet.
+HANDS: slim teenage hands, narrow palm, four slender fingers and one thumb with simple rounded tips; no palm creases, no knuckle lines, no veins, at most one hard-edged flat shadow (#E5CDD0).
+BACKGROUND: flat uniform warm vellum cream (#F4EFE6), zero text, zero labels.

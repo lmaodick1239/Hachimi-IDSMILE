@@ -1,0 +1,10 @@
+ATTACH REFERENCES FIRST: art/ref/Kanade.png, art/ref/Mafuyu.png, art/ref/Ena.png — match each character's EXACT face, hair silhouette, and proportions from the attached official renders.
+
+Generate a 16:9 landscape monochrome vellum-ink anime supporting-cast reference sheet:
+Three teenage girls standing side-by-side on one shared horizontal baseline at accurate relative heights:
+1. LEFT — KANADE (~154 cm, shortest, match art/ref/Kanade.png): slight slim posture, very long straight pale-slate hair falling forward past her waist/shoulders, oversized slouchy cardigan, calm downcast eyes.
+2. CENTER — MAFUYU (~162 cm, tallest, match art/ref/Mafuyu.png): poised upright posture, long dark-slate high ponytail swept back cleanly, neat crisp sweater/cardigan and pleated skirt, composed level gaze.
+3. RIGHT — ENA (~158 cm, medium, match art/ref/Ena.png): slim lively posture, short layered slate bob with small side braid/clip on her fringe, stylish cropped jacket/blouse and skirt, expressive raised brow, holding a slim sketchbook.
+
+STRICT MONOCHROME VELLUM-INK PALETTE: ONLY carbon-ink (#1B1924) outlines, warm vellum-cream (#F4EFE6) light fills, and cool tailor's slate (#6E778C) flat cel shadows. ZERO color saturation, zero pink, zero glow.
+BACKGROUND: Flat uniform warm vellum cream (#F4EFE6), zero text, zero labels, zero ground shadows.

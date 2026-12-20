@@ -1,0 +1,25 @@
+{
+  "title": "アイディスマイル (IDSMILE) — Design A (Mizuki-Focused)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration_sec": 180.631474,
+  "total_frames": 5419,
+  "segments": [
+    { "id": "seg_01", "name": "Intro",              "mode": "flat_2d",     "t0": 0.00,   "t1": 6.35,   "f0": 0,    "f1": 191  },
+    { "id": "seg_02", "name": "Verse 1A",           "mode": "flat_2d",     "t0": 6.35,   "t1": 16.50,  "f0": 191,  "f1": 495  },
+    { "id": "seg_03", "name": "Verse 1B",           "mode": "2.5d_table",  "t0": 16.50,  "t1": 35.75,  "f0": 495,  "f1": 1073 },
+    { "id": "seg_04", "name": "Pre-Chorus 1",       "mode": "flat_2d",     "t0": 35.75,  "t1": 38.75,  "f0": 1073, "f1": 1163 },
+    { "id": "seg_05", "name": "Chorus 1",           "mode": "2.5d_gallery","t0": 38.75,  "t1": 61.50,  "f0": 1163, "f1": 1845 },
+    { "id": "seg_06", "name": "Chorus 1 Tag",       "mode": "flat_2d",     "t0": 61.50,  "t1": 64.75,  "f0": 1845, "f1": 1943 },
+    { "id": "seg_07", "name": "Verse 2",            "mode": "2.5d_booth",  "t0": 64.75,  "t1": 82.75,  "f0": 1943, "f1": 2483 },
+    { "id": "seg_08", "name": "Pre-Chorus 2",       "mode": "flat_2d",     "t0": 82.75,  "t1": 85.75,  "f0": 2483, "f1": 2573 },
+    { "id": "seg_09", "name": "Chorus 2",           "mode": "2.5d_curtain","t0": 85.75,  "t1": 108.50, "f0": 2573, "f1": 3255 },
+    { "id": "seg_10", "name": "Bridge Pt 1",        "mode": "flat_2d",     "t0": 108.50, "t1": 116.00, "f0": 3255, "f1": 3480 },
+    { "id": "seg_11", "name": "Bridge Pt 2",        "mode": "flat_2d",     "t0": 116.00, "t1": 125.50, "f0": 3480, "f1": 3765 },
+    { "id": "seg_12", "name": "Instrumental Break", "mode": "2.5d_studio", "t0": 125.50, "t1": 143.25, "f0": 3765, "f1": 4298 },
+    { "id": "seg_13", "name": "C-Section",          "mode": "neg_2d",      "t0": 143.25, "t1": 152.25, "f0": 4298, "f1": 4568 },
+    { "id": "seg_14", "name": "Final Chorus",       "mode": "2.5d_climax", "t0": 152.25, "t1": 176.25, "f0": 4568, "f1": 5288 },
+    { "id": "seg_15", "name": "Outro Coda",         "mode": "flat_2d",     "t0": 176.25, "t1": 180.631,"f0": 5288, "f1": 5419 }
+  ]
+}

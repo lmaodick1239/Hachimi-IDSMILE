@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>IDSMILE — Full MV Screening Room (0:00.00–3:00.63)</title>
+  <style>
+    @font-face {
+      font-family: 'EditorialSerif';
+      src: url('./fonts/NotoSerifCJK-Bold.ttc') format('truetype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'EditorialBlack';
+      src: url('./fonts/MPLUS1p-Black.ttf') format('truetype');
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: 'EditorialThin';
+      src: url('./fonts/MPLUS1p-Thin.ttf') format('truetype');
+      font-weight: 200;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0d0c13;
+      color: #F4EFE6;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px 28px;
+      gap: 10px;
+    }
+    .top-tabs {
+      width: min(95vw, 1360px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-tabs button { font-size: 13px; padding: 7px 13px; }
+    canvas {
+      width: min(95vw, 1360px);
+      aspect-ratio: 16 / 9;
+      background: #12111A;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
+      border: 1px solid #2C4C8A;
+    }
+    .bar {
+      width: min(95vw, 1360px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    button {
+      background: #1B1924;
+      color: #F4EFE6;
+      border: 1px solid #2C4C8A;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { border-color: #DF2E66; }
+    button.active { background: #DF2E66; border-color: #DF2E66; color: #F4EFE6; }
+    input[type="range"] { flex: 1; accent-color: #DF2E66; }
+    .hud {
+      font-family: monospace;
+      color: #C6A35C;
+      min-width: 300px;
+      text-align: right;
+    }
+    .shots {
+      width: min(95vw, 1360px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .shots button { font-size: 11.5px; padding: 4px 8px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="top-tabs">
+    <button id="tabFull" class="active">Full MV (0:00–3:00)</button>
+    <button id="tabProof" style="border-color:#C6A35C;">Proof: 0:35–0:45 (Hole Cut)</button>
+    <button id="tabS1">Slice 1 — BASTING</button>
+    <button id="tabC1Proof">Chorus 1 — 重なる</button>
+    <button id="tabC2">Chorus 2 — 隠れる</button>
+    <button id="tabS2">Bridge — Shears</button>
+    <button id="tabS3">C-Sec — Ink-Bleed</button>
+    <button id="tabC3">Final Chorus — 繋がる</button>
+  </div>
+
+  <canvas id="stage" width="1920" height="1080"></canvas>
+
+  <div class="bar">
+    <button id="playBtn">Play (Space)</button>
+    <button id="restartBtn">Restart</button>
+    <button id="recBtn" style="border-color:#C6A35C;" title="Record the active tab in real time as a 60fps .webm video proof">Rec Proof (.webm)</button>
+    <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;">
+      <input id="loopChk" type="checkbox" /> Loop
+    </label>
+    <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;">
+      <input id="muteChk" type="checkbox" /> Mute
+    </label>
+    <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:#C6A35C;" title="Hide all character PNGs to test the vector MG artwork alone">
+      <input id="hideCharsChk" type="checkbox" /> Hide Characters
+    </label>
+    <input id="scrub" type="range" min="0" max="180.631474" step="0.01" value="0" />
+    <span class="hud" id="hud">Loading assets...</span>
+  </div>
+
+  <div class="shots" id="shotBar"></div>
+
+  <audio id="audio" src="./audio/idsmile_master.flac" preload="auto"></audio>
+
+  <script type="module">
+    import { drawFullMV, FULL_ASSETS, FULL_SECTIONS, FULL_START, FULL_DURATION, AUDIO_PAD_START, activeSectionAt } from "./scenes/full_mv.js?v=9";
+    import { SHOTS as S1_SHOTS, SLICE1_DURATION } from "./scenes/slice1.js?v=9";
+    import { SLICE2_SHOTS, SLICE2_START, SLICE2_END } from "./scenes/slice2.js?v=9";
+    import { SLICE3_START, SLICE3_END } from "./scenes/slice3.js?v=9";
+    import { C1_SHOTS, C1_START, C1_END } from "./scenes/c1_proof.js?v=9";
+    import { C2_SHOTS, C2_START, C2_END } from "./scenes/c2_labyrinth.js?v=9";
+    import { C3_SHOTS, C3_START, C3_END } from "./scenes/c3_connection.js?v=9";
+    import { beatAt, FPS, songToChoreo, choreoToSong } from "./lib/score.js?v=9";
+    import { loadBakedCards } from "./lib/cards.js?v=9";
+    import { preloadVectorFont, setHideCharacters } from "./lib/svg_mg.js";
+
+    function mapShotsToSong(shots) {
+      return shots
+        .filter((s) => s.t1 > 0)
+        .map((s) => ({ ...s, t0: choreoToSong(Math.max(0, s.t0)), t1: choreoToSong(s.t1) }));
+    }
+    function makeShotFinder(shots) {
+      return (songTime) => {
+        for (const s of shots) if (songTime >= s.t0 && songTime < s.t1) return s;
+        return shots[shots.length - 1];
+      };
+    }
+
+    const PROOF_SHOTS = mapShotsToSong([
+      { id: "M1", t0: 35.75, t1: 38.35, label: "Clasp Hold -> Hole Drags to Center" },
+      { id: "M2", t0: 38.35, t1: 38.95, label: "Fixed-Center Cut Through Hole" },
+      { id: "M3", t0: 38.95, t1: 42.56, label: "4 Plates -> 5th Dress -> 42.30s Snag" },
+      { id: "M4", t0: 42.56, t1: 45.06, label: "Snag Tears Plates -> 共鳴らせたなら" },
+    ]);
+    const S1_SONG_SHOTS = mapShotsToSong(S1_SHOTS);
+    const C1_SONG_SHOTS = mapShotsToSong(C1_SHOTS);
+    const C2_SONG_SHOTS = mapShotsToSong(C2_SHOTS);
+    const S2_SONG_SHOTS = mapShotsToSong(SLICE2_SHOTS);
+    const C3_SONG_SHOTS = mapShotsToSong(C3_SHOTS);
+    const S3_SONG_SHOTS = mapShotsToSong([{ id: "C-SEC", t0: 143.25, t1: 152.25, label: "滲みだした境界 → Pin Open" }]);
+
+    const MODES = {
+      full:    { t0: FULL_START,                 t1: FULL_DURATION,               shots: FULL_SECTIONS, shotAt: activeSectionAt },
+      proof:   { t0: choreoToSong(35.75),        t1: choreoToSong(45.06),         shots: PROOF_SHOTS,   shotAt: makeShotFinder(PROOF_SHOTS) },
+      slice1:  { t0: FULL_START,                 t1: choreoToSong(SLICE1_DURATION), shots: S1_SONG_SHOTS, shotAt: makeShotFinder(S1_SONG_SHOTS) },
+      c1proof: { t0: choreoToSong(C1_START),     t1: choreoToSong(C1_END),        shots: C1_SONG_SHOTS, shotAt: makeShotFinder(C1_SONG_SHOTS) },
+      c2:      { t0: choreoToSong(C2_START),     t1: choreoToSong(C2_END),        shots: C2_SONG_SHOTS, shotAt: makeShotFinder(C2_SONG_SHOTS) },
+      slice2:  { t0: choreoToSong(SLICE2_START), t1: choreoToSong(SLICE2_END),    shots: S2_SONG_SHOTS, shotAt: makeShotFinder(S2_SONG_SHOTS) },
+      slice3:  { t0: choreoToSong(SLICE3_START), t1: choreoToSong(SLICE3_END),    shots: S3_SONG_SHOTS, shotAt: makeShotFinder(S3_SONG_SHOTS) },
+      c3:      { t0: choreoToSong(C3_START),     t1: choreoToSong(C3_END),        shots: C3_SONG_SHOTS, shotAt: makeShotFinder(C3_SONG_SHOTS) },
+    };
+
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const audio = document.getElementById("audio");
+    const tabs = {
+      full:    document.getElementById("tabFull"),
+      proof:   document.getElementById("tabProof"),
+      slice1:  document.getElementById("tabS1"),
+      c1proof: document.getElementById("tabC1Proof"),
+      c2:      document.getElementById("tabC2"),
+      slice2:  document.getElementById("tabS2"),
+      slice3:  document.getElementById("tabS3"),
+      c3:      document.getElementById("tabC3"),
+    };
+    const playBtn = document.getElementById("playBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const recBtn = document.getElementById("recBtn");
+    const loopChk = document.getElementById("loopChk");
+    const muteChk = document.getElementById("muteChk");
+    const hideCharsChk = document.getElementById("hideCharsChk");
+    const scrub = document.getElementById("scrub");
+    const hud = document.getElementById("hud");
+    const shotBar = document.getElementById("shotBar");
+
+    let assets = {};
+    let modeKey = "full";
+    let t = FULL_START;
+    let playing = false;
+    let isScrubbing = false;
+    let pendingAudioTime = null;
+    let shotButtons = new Map();
+
+    function applyAudioSeek(targetAudioSec) {
+      const clamped = Math.max(0, Number.isFinite(audio.duration) ? Math.min(targetAudioSec, audio.duration) : targetAudioSec);
+      if (audio.readyState >= 1) {
+        try {
+          audio.currentTime = clamped;
+          pendingAudioTime = null;
+        } catch (_) {
+          pendingAudioTime = clamped;
+        }
+      } else {
+        pendingAudioTime = clamped;
+      }
+    }
+
+    function setAudioTime(songTime) {
+      applyAudioSeek(Math.max(0, songTime + AUDIO_PAD_START));
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (pendingAudioTime !== null) applyAudioSeek(pendingAudioTime);
+    });
+    audio.addEventListener("canplay", () => {
+      if (pendingAudioTime !== null) applyAudioSeek(pendingAudioTime);
+    });
+
+    function seekTo(songTime, keepPlaying = playing) {
+      const m = MODES[modeKey];
+      t = Math.max(m.t0, Math.min(m.t1, songTime));
+      scrub.value = String(t);
+      setAudioTime(t);
+      render(t);
+      if (keepPlaying && audio.paused) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    function buildShotButtons() {
+      shotBar.innerHTML = "";
+      shotButtons = new Map();
+      for (const s of MODES[modeKey].shots) {
+        const b = document.createElement("button");
+        b.textContent = `${s.id} ${s.label}`;
+        b.addEventListener("click", () => {
+          seekTo(s.t0 + 0.02, playing);
+        });
+        shotBar.appendChild(b);
+        shotButtons.set(s.id, b);
+      }
+    }
+
+    function render(time) {
+      drawFullMV(ctx, time, canvas.width, canvas.height, assets);
+      const s = MODES[modeKey].shotAt(time);
+      for (const [id, btn] of shotButtons) {
+        btn.classList.toggle("active", id === s.id);
+      }
+      const sign = time < 0 ? "-" : "";
+      const absT = Math.abs(time);
+      const mm = Math.floor(absT / 60);
+      const ss = (absT % 60).toFixed(2).padStart(5, "0");
+      hud.textContent = `${s.id} | ${sign}${mm}:${ss} | beat=${beatAt(songToChoreo(time)).toFixed(1)} | f=${Math.floor((time + AUDIO_PAD_START) * FPS)}`;
+    }
+
+    function selectMode(key, customT = null) {
+      playing = false;
+      audio.pause();
+      playBtn.textContent = "Play (Space)";
+      modeKey = key;
+      for (const [k, btn] of Object.entries(tabs)) btn.classList.toggle("active", k === key);
+      const m = MODES[key];
+      scrub.min = String(m.t0);
+      scrub.max = String(m.t1);
+      t = customT !== null ? Math.max(m.t0, Math.min(m.t1, customT)) : m.t0;
+      scrub.value = String(t);
+      setAudioTime(t);
+      buildShotButtons();
+      render(t);
+    }
+
+    function togglePlay() {
+      const m = MODES[modeKey];
+      if (playing) {
+        playing = false;
+        audio.pause();
+        playBtn.textContent = "Play (Space)";
+      } else {
+        if (t >= m.t1 - 0.05 || t < m.t0) t = m.t0;
+        setAudioTime(t);
+        playing = true;
+        playBtn.textContent = "Pause (Space)";
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            playing = false;
+            playBtn.textContent = "Play (Space)";
+          });
+        }
+      }
+    }
+
+    for (const [k, btn] of Object.entries(tabs)) btn.addEventListener("click", () => selectMode(k));
+    playBtn.addEventListener("click", togglePlay);
+    restartBtn.addEventListener("click", () => {
+      const m = MODES[modeKey];
+      seekTo(m.t0, playing);
+    });
+
+    scrub.addEventListener("pointerdown", () => { isScrubbing = true; });
+    window.addEventListener("pointerup", () => {
+      if (isScrubbing) {
+        isScrubbing = false;
+        seekTo(parseFloat(scrub.value), playing);
+      }
+    });
+    scrub.addEventListener("input", () => {
+      t = parseFloat(scrub.value);
+      setAudioTime(t);
+      render(t);
+    });
+    scrub.addEventListener("change", () => {
+      isScrubbing = false;
+      seekTo(parseFloat(scrub.value), playing);
+    });
+
+    hideCharsChk.addEventListener("change", () => {
+      setHideCharacters(hideCharsChk.checked);
+      render(t);
+    });
+    muteChk.addEventListener("change", () => {
+      audio.muted = muteChk.checked;
+    });
+
+    let activeRecorder = null;
+    recBtn.addEventListener("click", () => {
+      if (activeRecorder && activeRecorder.state === "recording") {
+        activeRecorder.stop();
+        return;
+      }
+      const m = MODES[modeKey];
+      loopChk.checked = false;
+      seekTo(m.t0, false);
+
+      const stream = canvas.captureStream(60);
+      try {
+        const audioStream = audio.captureStream ? audio.captureStream() : (audio.mozCaptureStream ? audio.mozCaptureStream() : null);
+        if (audioStream) {
+          for (const tr of audioStream.getAudioTracks()) stream.addTrack(tr);
+        }
+      } catch (_) {}
+
+      const chunks = [];
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+        ? "video/webm;codecs=vp9,opus"
+        : "video/webm";
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12_000_000 });
+      activeRecorder = rec;
+      recBtn.textContent = "Recording... (Stop)";
+      recBtn.classList.add("active");
+
+      rec.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+      rec.onstop = () => {
+        activeRecorder = null;
+        recBtn.textContent = "Rec Proof (.webm)";
+        recBtn.classList.remove("active");
+        const blob = new Blob(chunks, { type: "video/webm" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `idsmile_${modeKey}_proof.webm`;
+        a.click();
+      };
+      rec.start();
+      playing = true;
+      playBtn.textContent = "Pause (Space)";
+      audio.play().catch(() => {});
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target !== scrub) { e.preventDefault(); togglePlay(); }
+    });
+
+    function tick() {
+      if (playing && !isScrubbing && !audio.seeking && pendingAudioTime === null) {
+        const m = MODES[modeKey];
+        t = audio.currentTime - AUDIO_PAD_START;
+        if (t >= m.t1) {
+          if (activeRecorder && activeRecorder.state === "recording") {
+            playing = false;
+            audio.pause();
+            playBtn.textContent = "Play (Space)";
+            t = m.t1;
+            activeRecorder.stop();
+          } else if (loopChk.checked) {
+            t = m.t0;
+            setAudioTime(t);
+          } else {
+            playing = false;
+            audio.pause();
+            playBtn.textContent = "Play (Space)";
+            t = m.t1;
+          }
+        }
+        scrub.value = String(t);
+        render(t);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const params = new URLSearchParams(location.search);
+    const startMode = MODES[params.get("slice")] ? params.get("slice") : "full";
+    const fixedT = params.has("t") ? parseFloat(params.get("t")) : null;
+    if (params.get("hidechars") === "1") {
+      hideCharsChk.checked = true;
+      setHideCharacters(true);
+    }
+
+    Promise.all([
+      loadBakedCards(FULL_ASSETS),
+      document.fonts.ready,
+      preloadVectorFont("black", "./fonts/MPLUS1p-Black.ttf"),
+    ]).then(([loaded]) => {
+      assets = loaded;
+      selectMode(startMode, fixedT !== null && !Number.isNaN(fixedT) ? fixedT : null);
+      window.__MV_READY = true;
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>

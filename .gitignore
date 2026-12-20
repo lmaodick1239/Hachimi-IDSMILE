@@ -1,0 +1,17 @@
+# Large rendered exports & copyrighted audio (supply your own FLAC in web/audio/)
+IDSMILE.mp4
+*.mp4
+*.webm
+web/audio/*.flac
+web/audio/*.wav
+web/audio/*.mp3
+
+# Intermediate scratch / raw generation dumps
+art/raw/
+work/
+archive/
+
+# OS & Python cache
+.DS_Store
+__pycache__/
+*.pyc
